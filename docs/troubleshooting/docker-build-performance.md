@@ -49,13 +49,15 @@ Git에서 무시되는 개발 캐시도 Docker에서는 별도의 제외 규칙�
 (
   set -euo pipefail
   tag="local-build-test:before-$(date +%Y%m%d-%H%M%S)"
-  time docker build --progress=plain -t "$tag" . 2>&1 | tee build-before.log
+  logdir="$(mktemp -d /tmp/docker-build-test.XXXXXX)"
+  time docker build --progress=plain -t "$tag" . 2>&1 | tee "$logdir/build-before.log"
+  echo "BUILD_LOG=$logdir/build-before.log"
   docker image inspect "$tag" --format 'ID={{.Id}} SIZE={{.Size}}'
   docker image history "$tag"
 )
 ```
 
-위 예시는 현재 프로젝트 디렉터리에 로그 파일을 만듭니다. 실제 비교 실험에서는 로그를 컨텍스트 밖에 저장하거나 제외 규칙에 넣어, 다음 빌드 입력에 섞이지 않게 하세요. 기존 운영 환경에 연결하거나 이미지를 배포하는 명령은 아닙니다.
+위 예시는 로그를 /tmp 아래 별도 디렉터리에 저장하고 전체 경과 시간을 터미널에 출력합니다. /tmp 아래 로그 디렉터리가 실제 빌드 컨텍스트 밖인지 확인하세요. 비교 실험의 로그는 컨텍스트에 섞이지 않게 보존합니다. 기존 운영 환경에 연결하거나 이미지를 배포하는 명령은 아닙니다.
 
 | 로그에서 오래 걸리는 단계 | 먼저 살펴볼 것 |
 | --- | --- |
