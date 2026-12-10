@@ -24,6 +24,7 @@ slug: /overview
 ## 문제 해결과 심화 자료
 
 - [자주 혼동하는 장애](troubleshooting/known-failures.md)
+- [Docker 이미지 빌드가 느릴 때](troubleshooting/docker-build-performance.md)
 - [연합·가입 남용 보호](security/registration-and-federation.md)
 - [한국어 검색(Nori)](search/korean-nori.md)
 - [실험·검증 기록](labs/README.md) — 입문자가 반드시 따라 할 필요는 없습니다.
