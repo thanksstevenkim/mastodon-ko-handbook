@@ -59,6 +59,7 @@ const menus = {
         title: '증상별 안내',
         items: [
           {title: '서버 운영에서 자주 혼동하는 장애', description: '접속 장애와 컨테이너 상태 등 흔한 오류 원인을 구분합니다.', to: '/guide/troubleshooting/known-failures'},
+          {title: 'Docker 이미지 빌드가 느릴 때', description: '불필요한 빌드 입력과 파일 권한 변경의 비용을 측정하고 안전하게 줄입니다.', to: '/guide/troubleshooting/docker-build-performance'},
           {title: 'Sidekiq 대기열 문제', description: '작업 적체, 처리 실패 등 백그라운드 작업 문제를 살펴봅니다.', to: '/guide/operations/sidekiq-queues'},
           {title: '백업·복원 준비', description: '장애나 복구 판단에 앞서 보존해야 할 데이터를 확인합니다.', to: '/guide/operations/backup-readiness'},
         ],
