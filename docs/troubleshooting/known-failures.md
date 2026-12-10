@@ -87,6 +87,8 @@ git diff --check
 
 원인을 특정하기 전에는 `Gemfile.lock`, Yarn lockfile, Git hook을 무작정 제거하거나 테스트를 억지로 수정하지 않습니다.
 
+빌드는 성공하지만 특정 단계가 반복적으로 오래 걸린다면 [Docker 이미지 빌드 병목 진단](docker-build-performance.md)에서 컨텍스트와 권한 변경 비용을 확인하세요. 빌드 지연은 운영 중인 컨테이너의 장애와 별개로 판단합니다.
+
 ## 컨테이너가 healthy인데 웹이 느릴 수 있나?
 
 그럴 수 있습니다. Web·Sidekiq·DB·리버스 프록시를 분리해, **실제 API 응답 시간과 Puma/Nginx 로그**를 확인해야 합니다. 한 WebFinger 집중 요청 사례에서는 지연과 Puma CPU 사용이 함께 관측됐지만 최종 원인은 확정하지 못했습니다. 특정 IP나 계정을 증거 없이 공격자로 지목하지 마세요.

@@ -25,6 +25,7 @@
 - [Sidekiq 대기열 문제](docs/operations/sidekiq-queues.md) / [정기 모니터링](docs/operations/sidekiq-monitoring.md) — 지표와 장애 구분
 - [가입 남용·연합 보호](docs/security/registration-and-federation.md) — 운영 정책과 접속 제한
 - [자주 혼동하는 장애](docs/troubleshooting/known-failures.md) — 증상별 확인 지점
+- [Docker 이미지 빌드가 느릴 때](docs/troubleshooting/docker-build-performance.md) — 빌드 컨텍스트, 파일 권한, 병목 측정
 - [Elasticsearch Nori 한국어 검색](docs/search/korean-nori.md) — 선택 기능의 실험 및 도입 고려사항
 
 ## 실제 실험과 검증 기록 (선택 사항)
